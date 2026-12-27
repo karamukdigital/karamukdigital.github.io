@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Karamuk Digital</title>
-<meta name="description" content="Karamuk Digital: Kulego, DUELIX, 24 ve Fizyona Sağlık.">
+<meta name="description" content="Karamuk Digital: Kulego, DUELIX, Math 24, Fizyona Sağlık ve Fizyona Hatırlat.">
 <meta property="og:title" content="Karamuk Digital"><meta property="og:description" content="Mobil oyunlar ve sağlık uygulamaları.">
 <meta property="og:image" content="https://karamukdigital.github.io/og.png"><meta property="og:url" content="https://karamukdigital.github.io/">
 <meta name="theme-color" content="#d3e0cf"><link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -10,64 +10,118 @@
 @font-face{font-family:FG;src:url(familjen-grotesk-latin-wght-normal.woff2);font-weight:400 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F}
 :root{--field:#d3e0cf;--leaf:#4f7355;--petal:#b04a97;--ink:#3d1238;--pale:#fbeef7}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{background:var(--field);color:var(--ink);font:400 1.125rem/1.5 FG,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+body{background:var(--field);color:var(--ink);font:400 1.125rem/1.5 FG,system-ui,sans-serif;-webkit-text-size-adjust:100%;overflow-x:hidden}
+body.app{background:var(--pale)}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:6px}
-.wrap{max-width:1160px;margin:auto;padding-inline:24px}
-#lang{position:absolute;top:16px;right:16px;font:600 1rem FG,sans-serif;color:inherit;background:none;border:0;padding:12px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
-header{position:relative;display:grid;grid-template-columns:5fr 7fr;align-items:center;gap:24px;min-height:min(100svh,860px);padding-block:40px}
-h1{font-size:clamp(3.4rem,8.2vw,6.6rem);line-height:.88;letter-spacing:-.045em;font-weight:700}
-header p{font-size:1.35rem;line-height:1.35;margin-top:24px;max-width:22ch}
-.flower{width:100%;max-height:calc(100svh - 80px);overflow:visible}
+h1:focus{outline:0}
+#lang{position:absolute;z-index:2;top:12px;right:16px;font:600 1rem FG,sans-serif;color:inherit;background:none;border:0;padding:12px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#home{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:56px 12px 16px;text-align:center}
+.flower{width:min(100%,calc((100svh - 180px)*1.054));min-width:min(100%,340px);height:auto;overflow:visible}
+#home p{font-size:1.25rem;line-height:1.35;max-width:46ch;text-wrap:balance}
+.priv{margin-top:20px}.priv a{text-underline-offset:4px;padding:8px 0}
 .sep path{fill:var(--leaf)}
-.petal{outline:0}
+.petal{outline:0;transform-origin:0 0;transition:transform .25s}
 .petal .p{fill:url(#g);stroke:var(--field);stroke-width:5}
 .petal .v{fill:none;stroke:var(--ink);stroke-width:3;stroke-dasharray:14 11;stroke-linecap:round;opacity:.2}
-.petal>g,.petal>image{transition:translate .25s}
-a.petal:hover .p,.petal:focus-visible .p{stroke:var(--ink)}
-.eye circle{fill:var(--pale)}.eye .st{fill:var(--ink)}
-@media (prefers-reduced-motion:no-preference){
-.petal{animation:open .9s cubic-bezier(.2,.9,.25,1) both;animation-delay:calc(var(--i)*90ms);transform-origin:0 0}
-@keyframes open{from{transform:rotate(-50deg) scale(.12)}}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-main{background:var(--pale);padding-block:88px 72px}
-h2{font-size:2.6rem;letter-spacing:-.03em;line-height:1}
-ul{list-style:none;padding:0;margin:40px 0 96px;display:grid;grid-template-columns:1fr 1fr;gap:72px 48px}
-li{display:grid;grid-template-rows:140px auto;gap:20px;align-items:start;scroll-margin-top:32px}
-li img{width:100%;height:auto}
-li:not(#kulego,#fizyona) img{width:auto;height:auto;max-width:200px;max-height:140px;align-self:end}
-#kulego,#fizyona{grid-column:1/-1;grid-template-columns:minmax(0,360px) minmax(0,560px);grid-template-rows:auto;gap:56px;align-items:center}
-h3{font-size:1.6rem;line-height:1.1;letter-spacing:-.02em;margin-bottom:8px}
-#kulego h3,#fizyona h3{font-size:2.4rem}
-li p{max-width:46ch}
-.state{color:#8b2f75;font-weight:600;margin-top:8px}
-.go{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:20px;align-items:center}
-.go a{font-weight:600;text-underline-offset:4px;padding:10px 0}
-.go .main{background:var(--ink);color:var(--pale);text-decoration:none;padding:12px 22px;border-radius:14px}
+a.petal:hover,a.petal:focus-visible{transform:scale(1.035)}
+a.petal:hover .p,a.petal:focus-visible .p{stroke:var(--ink)}
+.name{font:700 34px FG,sans-serif;letter-spacing:-.03em;fill:var(--ink)}
+.eye circle{fill:var(--pale);stroke:var(--field);stroke-width:5}
+.eye text{font:700 63px FG,sans-serif;letter-spacing:-.045em;text-anchor:middle;fill:var(--ink)}
+article{max-width:1080px;margin:auto;padding:0 24px 72px}
+.back{display:inline-flex;align-items:center;gap:10px;margin:12px 0 0 16px;padding:8px;font-weight:600;text-decoration:none}
+.back img{width:36px;height:36px}
+.back:hover span{text-decoration:underline;text-underline-offset:4px}
+.intro{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:64px;align-items:center;padding-block:56px 64px}
+.intro img{width:100%;height:auto;max-height:340px;object-fit:contain}
+h1{font-size:clamp(2.8rem,6.4vw,5rem);line-height:.95;letter-spacing:-.045em}
+.lead{font-size:1.4rem;line-height:1.35;margin-top:18px;max-width:32ch}
+.go{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:28px;align-items:center}
+.go a{font-weight:600;text-underline-offset:4px;padding:12px 0}
+.go .main{background:var(--ink);color:var(--pale);text-decoration:none;padding:14px 26px;border-radius:14px;font-size:1.2rem}
 .go .main:hover{background:#8b2f75}
-#saglik ul{margin-bottom:0}
-footer{padding-block:32px;display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
-footer a{padding:8px 0;text-underline-offset:4px}
+.state{color:#8b2f75;font-weight:600;margin-top:12px}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,280px));gap:24px;justify-content:center;margin-bottom:72px}
+.shots img{width:100%;height:auto;border-radius:22px}
+.shadow img{box-shadow:0 0 0 1px #3d123826}
+.tiles{display:flex;flex-wrap:wrap;gap:32px 72px;justify-content:center;margin-bottom:72px}
+.tiles div{display:flex;align-items:center;gap:8px;font-weight:700;font-size:1.5rem}
+.tiles span{display:grid;place-items:center;min-width:52px;height:56px;padding:0 10px;background:var(--ink);color:var(--pale);border-radius:12px}
+.tiles b{color:#8b2f75;margin-left:8px}.tiles i{font-style:normal}
+h2{font-size:2.2rem;letter-spacing:-.03em;line-height:1}
+ol{padding:0;margin-top:28px;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+h3{font-size:1.35rem;line-height:1.15;letter-spacing:-.02em;margin-bottom:8px}
+.more{margin-top:40px;max-width:60ch}
 @media (max-width:820px){
-header{grid-template-columns:1fr;gap:20px;padding-block:72px 48px;min-height:0}
-header p{margin-top:16px;max-width:none}
-.flower{width:calc(100% + 24px);margin-inline:-12px}
-main{padding-block:64px 56px}
-ul{grid-template-columns:1fr;gap:56px;margin-bottom:72px}
-#kulego,#fizyona{grid-template-columns:1fr;gap:24px}#kulego img,#fizyona img{max-width:260px}
-li{grid-template-columns:104px 1fr;grid-template-rows:auto;gap:20px}li:not(#kulego,#fizyona) img{width:100%;align-self:start}}
-</style></head><body>
-<header class="wrap"><button id="lang" lang="en">English</button>
-<div><h1>Karamuk<br>Digital</h1><p data-en="We make mobile games and health apps.">Mobil oyunlar ve sağlık uygulamaları geliştiriyoruz.</p></div>
-<svg class="flower" viewBox="-490 -490 980 930" role="group" aria-label="Karamuk Digital"><defs><radialGradient id="g" gradientUnits="userSpaceOnUse" cx="0" cy="-250" r="235"><stop offset=".3" stop-color="#fbeef7"/><stop offset=".62" stop-color="#e7b3d9"/><stop offset="1" stop-color="#b04a97"/></radialGradient></defs><g class="sep"><path d="M-15-60C-20-250-9-400 0-486C9-400 20-250 15-60Z" transform="rotate(36)"/><path d="M-15-60C-20-250-9-400 0-486C9-400 20-250 15-60Z" transform="rotate(108)"/><path d="M-15-60C-20-250-9-400 0-486C9-400 20-250 15-60Z" transform="rotate(180)"/><path d="M-15-60C-20-250-9-400 0-486C9-400 20-250 15-60Z" transform="rotate(252)"/><path d="M-15-60C-20-250-9-400 0-486C9-400 20-250 15-60Z" transform="rotate(324)"/></g><a href="https://karamukdigital.github.io/blok-kule/" target="_blank" rel="noopener" class="petal" style="--i:0" aria-label="Kulego"><g transform="rotate(0)"><path class="p" d="M0 0C-50-120-262-215-226-388C-212-462-88-474 0-428C88-474 212-462 226-388C262-215 50-120 0 0Z"/><path class="v" d="M0-70V-400M-9-80C-30-200-95-270-120-405M9-80C30-200 95-270 120-405"/></g><image href="img/kulego.webp" x="-105" y="-387" width="210" height="190"/></a><a href="#24" class="petal" style="--i:1" aria-label="24"><g transform="rotate(72)"><path class="p" d="M0 0C-50-120-262-215-226-388C-212-462-88-474 0-428C88-474 212-462 226-388C262-215 50-120 0 0Z"/><path class="v" d="M0-70V-400M-9-80C-30-200-95-270-120-405M9-80C30-200 95-270 120-405"/></g><image href="img/24.webp" x="185" y="-156" width="185" height="132"/></a><a href="https://bir-kelime-bir-islem.vercel.app" target="_blank" rel="noopener" class="petal" style="--i:2" aria-label="DUELIX"><g transform="rotate(144)"><path class="p" d="M0 0C-50-120-262-215-226-388C-212-462-88-474 0-428C88-474 212-462 226-388C262-215 50-120 0 0Z"/><path class="v" d="M0-70V-400M-9-80C-30-200-95-270-120-405M9-80C30-200 95-270 120-405"/></g><image href="img/duelix.webp" x="69" y="134" width="205" height="205"/></a><a href="https://www.fizyonasaglik.com" target="_blank" rel="noopener" class="petal" style="--i:3" aria-label="Fizyona Sağlık"><g transform="rotate(216)"><path class="p" d="M0 0C-50-120-262-215-226-388C-212-462-88-474 0-428C88-474 212-462 226-388C262-215 50-120 0 0Z"/><path class="v" d="M0-70V-400M-9-80C-30-200-95-270-120-405M9-80C30-200 95-270 120-405"/></g><image href="img/fizyona.webp" x="-280" y="191" width="216" height="90"/></a><g class="petal" style="--i:4" aria-hidden="true"><g transform="rotate(288)"><path class="p" d="M0 0C-50-120-262-215-226-388C-212-462-88-474 0-428C88-474 212-462 226-388C262-215 50-120 0 0Z"/><path class="v" d="M0-70V-400M-9-80C-30-200-95-270-120-405M9-80C30-200 95-270 120-405"/></g></g><g class="eye"><circle r="46"/><circle class="st" r="7" cx="0" cy="-26"/><circle class="st" r="7" cx="25" cy="-8"/><circle class="st" r="7" cx="15" cy="21"/><circle class="st" r="7" cx="-15" cy="21"/><circle class="st" r="7" cx="-25" cy="-8"/></g></svg></header>
-<main><div class="wrap"><section><h2 data-en="Games">Oyunlar</h2><ul><li id="kulego"><img src="img/kulego.webp" width="560" height="505" alt="" loading="lazy"><div><h3>Kulego</h3><p data-en="Pull a block from the tower, place it on top, keep it standing. Play solo, against the bot or online.">Kuleden bir blok çek, en üste koy, devirme. Tek başına, bota karşı ya da çevrimiçi bir rakiple oynanır.</p><p class="state" data-en="The Google Play version is on its way.">Google Play sürümü hazırlanıyor.</p><div class=go><a class="main" href="https://karamukdigital.github.io/blok-kule/" target="_blank" rel="noopener" data-en="Play in browser">Tarayıcıda oyna</a><a class="" href="https://github.com/karamukdigital/blok-kule/releases/download/apk/Kulego.apk" data-en="Download for Android">Android için indir</a></div></div></li><li id="duelix"><img src="img/duelix.webp" width="560" height="560" alt="" loading="lazy"><div><h3>DUELIX</h3><p data-en="Build words from letters, reach the target with numbers, and climb the league by winning duels.">Harflerden kelime kur, sayılarla hedefe ulaş. Düellolarla ligde yüksel.</p><p class="state" data-en="The Google Play version is on its way.">Google Play sürümü hazırlanıyor.</p><div class=go><a class="main" href="https://bir-kelime-bir-islem.vercel.app" target="_blank" rel="noopener" data-en="Play in browser">Tarayıcıda oyna</a></div></div></li><li id="24"><img src="img/24.webp" width="432" height="308" alt="" loading="lazy"><div><h3>24</h3><p data-en="Four cards, four operations, one target: 24. A multiplayer maths card game.">Dört kart, dört işlem, tek hedef: 24. Çok oyunculu matematik kart oyunu.</p><p class="state" data-en="In development.">Geliştiriliyor.</p></div></li></ul></section>
-<section id="saglik"><h2 data-en="Health">Sağlık</h2><ul><li id="fizyona"><img src="img/fizyona.webp" width="484" height="200" alt="" loading="lazy"><div><h3>Fizyona Sağlık</h3><p data-en="Connects people looking for physiotherapy and home care with specialists, and lets them follow treatment online.">Fizyoterapi ve evde bakım arayanları uzmanlarla buluşturur, tedaviyi çevrimiçi takip etmeyi sağlar.</p><div class=go><a class="main" href="https://www.fizyonasaglik.com" target="_blank" rel="noopener" data-en="Visit the site">Siteye git</a></div></div></li></ul></section></div></main>
-<footer class="wrap"><span>© 2026 Karamuk Digital</span><a href="https://karamukdigital.github.io/blok-kule/privacy.html" data-en="Kulego privacy policy">Kulego gizlilik politikası</a></footer>
+.intro{grid-template-columns:1fr;gap:28px;padding-block:28px 48px}
+.intro img{max-width:220px;max-height:200px;object-position:left}
+.shots{display:flex;justify-content:flex-start;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -24px 56px;padding:0 24px;scroll-padding:24px}
+.shots img{width:62vw;max-width:260px;flex:none;scroll-snap-align:start}
+.tiles{justify-content:flex-start;gap:24px;margin-bottom:56px}
+.tiles div{gap:6px;font-size:1.25rem;flex-wrap:wrap}.tiles span{min-width:42px;height:48px}
+ol{grid-template-columns:1fr;gap:28px}}
+@media (prefers-reduced-motion:no-preference){
+.petal{animation:open .9s cubic-bezier(.2,.9,.25,1) backwards;animation-delay:calc(var(--i)*90ms)}
+@keyframes open{from{transform:rotate(-50deg) scale(.12)}}}
+@media (prefers-reduced-motion:reduce){.petal{transition:none}}
+</style><noscript><style>[hidden]{display:block!important}</style></noscript></head><body>
+<button id="lang" lang="en">English</button>
+<main>
+<div id="home"><h1 class="vh">Karamuk Digital</h1>
+<svg class="flower" viewBox="-490 -490 980 930"><defs><radialGradient id="g" gradientUnits="userSpaceOnUse" cx="0" cy="-250" r="235"><stop offset=".3" stop-color="#fbeef7"/><stop offset=".62" stop-color="#e7b3d9"/><stop offset="1" stop-color="#b04a97"/></radialGradient></defs><g class="sep" aria-hidden="true"><path d="M-15-60C-20-250-9-400 0-486C9-400 20-250 15-60Z" transform="rotate(36)"/><path d="M-15-60C-20-250-9-400 0-486C9-400 20-250 15-60Z" transform="rotate(108)"/><path d="M-15-60C-20-250-9-400 0-486C9-400 20-250 15-60Z" transform="rotate(180)"/><path d="M-15-60C-20-250-9-400 0-486C9-400 20-250 15-60Z" transform="rotate(252)"/><path d="M-15-60C-20-250-9-400 0-486C9-400 20-250 15-60Z" transform="rotate(324)"/></g>
+<a href="#kulego" class="petal" style="--i:0" aria-label="Kulego"><g transform="rotate(0)"><path class="p" d="M0 0C-50-120-262-215-226-388C-212-462-88-474 0-428C88-474 212-462 226-388C262-215 50-120 0 0Z"/><path class="v" d="M0-70V-400M-9-80C-30-200-95-270-120-405M9-80C30-200 95-270 120-405"/></g><image href="img/kulego.webp" x="-105" y="-392" width="210" height="190"/></a>
+<a href="#24" class="petal" style="--i:1" aria-label="Math 24"><g transform="rotate(72)"><path class="p" d="M0 0C-50-120-262-215-226-388C-212-462-88-474 0-428C88-474 212-462 226-388C262-215 50-120 0 0Z"/><path class="v" d="M0-70V-400M-9-80C-30-200-95-270-120-405M9-80C30-200 95-270 120-405"/></g><image href="img/24.webp" x="190" y="-160" width="185" height="132"/></a>
+<a href="#duelix" class="petal" style="--i:2" aria-label="DUELIX"><g transform="rotate(144)"><path class="p" d="M0 0C-50-120-262-215-226-388C-212-462-88-474 0-428C88-474 212-462 226-388C262-215 50-120 0 0Z"/><path class="v" d="M0-70V-400M-9-80C-30-200-95-270-120-405M9-80C30-200 95-270 120-405"/></g><image href="img/duelix.webp" x="80" y="146" width="200" height="200"/></a>
+<a href="#fizyona" class="petal" style="--i:3" aria-label="Fizyona Sağlık"><g transform="rotate(216)"><path class="p" d="M0 0C-50-120-262-215-226-388C-212-462-88-474 0-428C88-474 212-462 226-388C262-215 50-120 0 0Z"/><path class="v" d="M0-70V-400M-9-80C-30-200-95-270-120-405M9-80C30-200 95-270 120-405"/></g><image href="img/fizyona.webp" x="-290" y="196" width="216" height="90"/></a>
+<a href="#hatirlat" class="petal" style="--i:4" aria-label="Fizyona Hatırlat"><g transform="rotate(288)"><path class="p" d="M0 0C-50-120-262-215-226-388C-212-462-88-474 0-428C88-474 212-462 226-388C262-215 50-120 0 0Z"/><path class="v" d="M0-70V-400M-9-80C-30-200-95-270-120-405M9-80C30-200 95-270 120-405"/></g><image href="img/hatirlat.svg" x="-396" y="-136" width="84" height="84"/><text class="name" x="-300" y="-101">Fizyona</text><text class="name" x="-300" y="-66">Hatırlat</text></a>
+<g class="eye" aria-hidden="true"><circle r="138"/><text y="-6">Karamuk</text><text y="52">Digital</text></g></svg>
+<p data-en="We make mobile games and health apps. Tap a petal to meet one.">Mobil oyunlar ve sağlık uygulamaları geliştiriyoruz. Tanımak için bir yaprağa dokun.</p></div>
+<a class="back" href="#" hidden><img src="icon.svg" alt=""><span data-en="Back to the flower">Çiçeğe dön</span></a>
+<article id="kulego" data-title="Kulego" hidden>
+<div class="intro"><img src="img/kulego.webp" width="560" height="505" alt=""><div><h1 tabindex="-1">Kulego</h1><p class="lead" data-en="Pull a block out slowly, put it on top and keep your balance. Whoever knocks the tower over loses.">Bloğu yavaşça çek, kulenin tepesine koy ve dengeyi koru. Kuleyi deviren kaybeder.</p><div class="go"><a class=main href="https://karamukdigital.github.io/blok-kule/" target=_blank rel=noopener data-en="Play in browser">Tarayıcıda oyna</a><a href="https://github.com/karamukdigital/blok-kule/releases/download/apk/Kulego.apk" data-en="Download for Android">Android için indir</a></div><p class="state" data-en="The Google Play version is on its way.">Google Play sürümü hazırlanıyor.</p></div></div>
+<div class="shots"><img src="img/kulego-tr-1.webp" data-shot="kulego" data-n="1" width="540" height="960" alt="Kuleden blok çekme" data-alt-en="Pulling a block from the tower" loading="lazy"><img src="img/kulego-tr-2.webp" data-shot="kulego" data-n="2" width="540" height="960" alt="Devrilen kule" data-alt-en="A falling tower" loading="lazy"><img src="img/kulego-tr-3.webp" data-shot="kulego" data-n="3" width="540" height="960" alt="Oyun menüsü" data-alt-en="Game menu" loading="lazy"></div>
+<section class="how"><h2 data-en="How to play">Nasıl oynanır?</h2><ol><li><h3 data-en="Find a block">Bloğu bul</h3><p data-en="Turn the tower. Some blocks are loose, others shake the whole thing.">Kuleyi döndür. Bazı bloklar gevşektir, bazıları bütün kuleyi sallar.</p></li><li><h3 data-en="Pull it out">Çek</h3><p data-en="Drag it along the arrow. Rush it and the tower sways.">Ok yönünde sürükle. Acele edersen kule sallanır.</p></li><li><h3 data-en="Put it on top">Üste koy</h3><p data-en="Place it on the top, then it is your opponent’s turn.">Bloğu tepeye yerleştir, sıra rakibine geçsin.</p></li></ol></section><p class="more" data-en="Play solo, with a friend on one phone, or online. There is a tournament every Saturday. No sign-up needed.">Tek başına, aynı telefonda arkadaşınla ya da çevrimiçi oynanır. Her cumartesi turnuva var. Hesap açmak gerekmez.</p><p class="priv"><a href="https://karamukdigital.github.io/blok-kule/privacy.html" target="_blank" rel="noopener" data-en="Privacy policy">Gizlilik politikası</a></p></article>
+<article id="duelix" data-title="DUELIX" hidden>
+<div class="intro"><img src="img/duelix.webp" width="560" height="560" alt=""><div><h1 tabindex="-1">DUELIX</h1><p class="lead" data-en="Build words from letters, reach the target with numbers and beat your rival in a duel.">Harflerden kelime kur, sayılarla hedefe ulaş, rakibini düelloda geç.</p><div class="go"><a class=main href="https://bir-kelime-bir-islem.vercel.app" target=_blank rel=noopener data-en="Play in browser">Tarayıcıda oyna</a></div><p class="state" data-en="The Google Play version is on its way.">Google Play sürümü hazırlanıyor.</p></div></div>
+<div class="tiles" aria-hidden="true"><div><span>K</span><span>A</span><span>L</span><span>E</span><span>M</span><b data-en="5 letters, 5 points">5 harf, 5 puan</b></div><div><span>25</span><i>×</i><span>4</span><i>+</i><span>7</span><i>=</i><b>107</b></div></div>
+<section class="how"><h2 data-en="How to play">Nasıl oynanır?</h2><ol><li><h3 data-en="Word round: 60 seconds">Kelime turu: 60 saniye</h3><p data-en="Build the longest word you can. One point per letter, up to 10.">Harflerden en uzun kelimeyi kur. Her harf bir puan, en fazla 10.</p></li><li><h3 data-en="Number round: 90 seconds">İşlem turu: 90 saniye</h3><p data-en="Reach the target number with the four operations. An exact hit is worth 10 points.">Dört işlemle hedef sayıya ulaş. Tam bulursan 10 puan.</p></li><li><h3 data-en="Duel: 7 rounds">Düello: 7 tur</h3><p data-en="Race a rival with the same letters and numbers, and climb the league as you win.">Rakibinle aynı harf ve sayılarla yarış, kazandıkça ligde yüksel.</p></li></ol></section><p class="more" data-en="You can start right away as a guest. The words are in Turkish.">Misafir olarak hemen başlayabilirsin. Kelimeler Türkçedir.</p></article>
+<article id="24" data-title="Math 24" hidden>
+<div class="intro"><img src="img/24.webp" width="432" height="308" alt=""><div><h1 tabindex="-1">Math 24</h1><p class="lead" data-en="Four cards, four operations, one target: 24.">Dört kart, dört işlem, tek hedef: 24.</p><div class="go"><a class=main href="https://oyun24.onrender.com" target=_blank rel=noopener data-en="Play in browser">Tarayıcıda oyna</a></div><p class="state" data-en="The Google Play version is on its way.">Google Play sürümü hazırlanıyor.</p></div></div>
+<div class="shots"><img src="img/24-tr-1.webp" data-shot="24" data-n="1" width="540" height="960" alt="Masada dört kart" data-alt-en="Four cards on the table" loading="lazy"><img src="img/24-tr-2.webp" data-shot="24" data-n="2" width="540" height="960" alt="Kartları birleştirme" data-alt-en="Combining cards" loading="lazy"><img src="img/24-tr-3.webp" data-shot="24" data-n="3" width="540" height="960" alt="Oyun menüsü" data-alt-en="Game menu" loading="lazy"></div>
+<section class="how"><h2 data-en="How to play">Nasıl oynanır?</h2><ol><li><h3 data-en="Look at the cards">Kartlara bak</h3><p data-en="Four cards are dealt. You must use each of them once.">Masaya dört kart açılır. Dördünü de birer kez kullanacaksın.</p></li><li><h3 data-en="Combine">Birleştir</h3><p data-en="Tap a card, an operation, then a second card. The result becomes your new card.">Karta, işleme, sonra ikinci karta dokun. Çıkan sonuç yeni kartın olur.</p></li><li><h3 data-en="Make 24">24’ü bul</h3><p data-en="Reach 24 before the others and win the hand.">Rakiplerinden önce 24’e ulaş, eli kazan.</p></li></ol></section><p class="more" data-en="Play with friends by invite code, against bots or against the clock. The first load can take up to a minute.">Arkadaşlarınla davet koduyla, botlara karşı ya da süreye karşı oynanır. İlk açılış bir dakikaya kadar sürebilir.</p></article>
+<article id="fizyona" data-title="Fizyona Sağlık" hidden>
+<div class="intro"><img src="img/fizyona.webp" width="484" height="200" alt=""><div><h1 tabindex="-1">Fizyona Sağlık</h1><p class="lead" data-en="Connects people looking for physiotherapy and home care with specialists, and lets them follow treatment online.">Fizyoterapi ve evde bakım arayanları uzmanlarla buluşturur, tedaviyi çevrimiçi takip etmeyi sağlar.</p><div class="go"><a class=main href="https://www.fizyonasaglik.com" target=_blank rel=noopener data-en="Visit the site">Siteye git</a></div></div></div>
+
+<section class="how"><h2 data-en="How it works">Nasıl çalışır?</h2><ol><li><h3 data-en="Describe the problem">Sorununu anlat</h3><p data-en="Mark your complaint and where it hurts.">Şikâyetini ve ağrı noktalarını işaretle.</p></li><li><h3 data-en="Find a specialist">Uzmanını bul</h3><p data-en="Specialists are listed by your needs and location.">İhtiyacına ve konumuna uygun uzmanlar sıralanır.</p></li><li><h3 data-en="Follow your programme">Programını izle</h3><p data-en="Work through the programme your specialist prepares.">Uzmanının hazırladığı programı adım adım uygula.</p></li></ol></section></article>
+<article id="hatirlat" data-title="Fizyona Hatırlat" hidden>
+<div class="intro"><img src="img/hatirlat.svg" width="340" height="340" alt=""><div><h1 tabindex="-1">Fizyona Hatırlat</h1><p class="lead" data-en="Reminds you of your medicines, exercises and measurements on time.">İlacını, egzersizini ve ölçümlerini zamanında hatırlatır.</p><div class="go"><a class="main" href="https://www.fizyonasaglik.com/uygulama#fizyona-hatirlat" target=_blank rel=noopener data-en="Download for Android">Android için indir</a></div></div></div>
+<div class="shots shadow"><img src="img/hatirlat-tr-1.webp" data-shot="hatirlat" data-n="1" width="540" height="960" alt="Günün ilaç planı" data-alt-en="Today’s medicine plan" loading="lazy"><img src="img/hatirlat-tr-2.webp" data-shot="hatirlat" data-n="2" width="540" height="960" alt="Haftalık ilerleme raporu" data-alt-en="Weekly progress report" loading="lazy"><img src="img/hatirlat-tr-3.webp" data-shot="hatirlat" data-n="3" width="540" height="960" alt="İlaç listesi" data-alt-en="Medicine list" loading="lazy"></div>
+<section class="how"><h2 data-en="How it works">Nasıl çalışır?</h2><ol><li><h3 data-en="Add your medicine">İlacını ekle</h3><p data-en="Type its name or scan the barcode, then pick the times.">Adını yaz ya da barkodunu okut, saatlerini seç.</p></li><li><h3 data-en="Get reminded on time">Saatinde haber al</h3><p data-en="Mark it taken, snooze or skip right from the notification.">Bildirimden Aldım de, ertele ya da atla.</p></li><li><h3 data-en="See how you are doing">Durumunu izle</h3><p data-en="Pain, blood pressure, glucose and water readings come together in a report you can share as a PDF.">Ağrı, tansiyon, şeker ve su kayıtların raporda toplanır, istersen PDF olarak paylaşırsın.</p></li></ol></section><p class="more" data-en="No account needed, and your records stay on your phone. If you like, a relative is told when you miss a dose. It does not diagnose or replace medical advice.">Hesap gerekmez, kayıtların telefonunda kalır. İstersen bir doz kaçırdığında yakının haber alır. Tanı koymaz, doktor tavsiyesinin yerini tutmaz.</p></article>
+</main>
 <script>
-const b=document.getElementById('lang'),q=[...document.querySelectorAll('[data-en]')];q.forEach(e=>e.dataset.tr=e.textContent);
-function set(l){document.documentElement.lang=l;q.forEach(e=>e.textContent=e.dataset[l]);b.textContent=l==='tr'?'English':'Türkçe';b.lang=l==='tr'?'en':'tr'}
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
+const b=$('#lang'),q=$$('[data-en]'),shots=$$('[data-shot]'),home=$('#home'),back=$('.back'),apps=$$('article');
+q.forEach(e=>e.dataset.tr=e.textContent);shots.forEach(e=>e.dataset.altTr=e.alt);
+function set(l){root.lang=l;q.forEach(e=>e.textContent=e.dataset[l]);
+shots.forEach(e=>{e.src=`img/${e.dataset.shot}-${l}-${e.dataset.n}.webp`;e.alt=l==='tr'?e.dataset.altTr:e.dataset.altEn});
+b.textContent=l==='tr'?'English':'Türkçe';b.lang=l==='tr'?'en':'tr'}
 let l=null;try{l=localStorage.getItem('kd_lang')}catch(e){}
 set(l==='tr'||l==='en'?l:/^tr/i.test(navigator.language)?'tr':'en');
-b.onclick=()=>{const n=document.documentElement.lang==='tr'?'en':'tr';set(n);try{localStorage.setItem('kd_lang',n)}catch(e){}};
+b.onclick=()=>{const n=root.lang==='tr'?'en':'tr';set(n);try{localStorage.setItem('kd_lang',n)}catch(e){}};
+const cur=()=>apps.find(a=>'#'+a.id===location.hash);
+function show(first){const a=cur();home.hidden=!!a;back.hidden=!a;apps.forEach(x=>x.hidden=x!==a);
+document.body.classList.toggle('app',!!a);document.title=(a?a.dataset.title+' | ':'')+'Karamuk Digital';
+if(!first){scrollTo(0,0);if(a)a.querySelector('h1').focus({preventScroll:true})}}
+show(true);addEventListener('hashchange',()=>show());
+// a tapped petal grows until it fills the screen, then its page opens
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+$$('a.petal').forEach(p=>p.addEventListener('click',e=>{
+if(calm.matches||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();
+const f=$('.flower'),r=f.getBoundingClientRect(),i=p.querySelector('image').getBoundingClientRect();
+const x=i.x+i.width/2-r.x,y=i.y+i.height/2-r.y;f.style.transformOrigin=x+'px '+y+'px';
+const m=f.animate([{transform:'none',opacity:1},{transform:`translate(${innerWidth/2-r.x-x}px,${innerHeight/2-r.y-y}px) scale(4)`,opacity:0}],{duration:380,easing:'cubic-bezier(.5,0,.8,.4)'});
+const open=()=>{location.hash=p.getAttribute('href')};m.onfinish=open;m.oncancel=open}));
 </script></body></html>
